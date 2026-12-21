@@ -7,7 +7,7 @@ NOT_POSTS = {"AGENTS.md", "CLAUDE.md"}
 
 gpus = sys.argv[1]
 oldpath = os.getcwd()
-os.chdir("/home/MyBlog")
+os.chdir("/home/zym/MyBlog")
 for name in os.listdir("../code"):
     if name.endswith(".md") and name not in NOT_POSTS:
         shutil.move(os.path.join("../code", name), os.path.join("source/_posts", name))
@@ -65,7 +65,7 @@ elif gpus == "create":
     str = "mv ./source/_posts/" + filename + " ../code"
     print(str)
     os.system(str)
-    os.system("chown 1000:1000 ../code/*.md")
+    os.system("chown 1001:1001 ../code/*.md")
 else:
     print("输入错误，参数必须为test,post,proxy,create+文章标题，如在本地测试用test，如上传并发布用post,如用代理上传用proxy\n")
 os.chdir(oldpath)
